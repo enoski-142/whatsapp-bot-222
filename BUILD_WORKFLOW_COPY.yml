@@ -1,0 +1,34 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Code checkout karein
+        uses: actions/checkout@v4
+
+      - name: Java 17 setup karein
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Gradle setup karein
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Debug APK build karein
+        run: gradle assembleDebug
+
+      - name: APK file upload karein
+        uses: actions/upload-artifact@v4
+        with:
+          name: WhatsAppBot-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
